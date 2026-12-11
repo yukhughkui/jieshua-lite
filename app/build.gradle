@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 私钥不进代码库：仓库里没有 keystore/release.jks 时，release 包会产出未签名版本。
+// 自己出包时把签名文件放到 keystore/release.jks，密码/别名可用环境变量或 gradle 属性覆盖。
+def releaseKeystore = file('../keystore/release.jks')
+def ksStorePassword = project.findProperty('RELEASE_STORE_PASSWORD')
+        ?: System.getenv('RELEASE_STORE_PASSWORD') ?: 'jieshua2024'
+def ksKeyAlias = project.findProperty('RELEASE_KEY_ALIAS')
+        ?: System.getenv('RELEASE_KEY_ALIAS') ?: 'jieshua'
+def ksKeyPassword = project.findProperty('RELEASE_KEY_PASSWORD')
+        ?: System.getenv('RELEASE_KEY_PASSWORD') ?: 'jieshua2024'
+
+android {
+    namespace 'com.jieshua.blocker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.jieshua.blocker'
+        minSdk 26
+        targetSdk 31
+        versionCode 2
+        versionName '1.1'
+    }
+
+    signingConfigs {
+        release {
+            if (releaseKeystore.exists()) {
+                storeFile releaseKeystore
+                storePassword ksStorePassword
+                keyAlias ksKeyAlias
+                keyPassword ksKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (releaseKeystore.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+}
+
+// 没有任何第三方依赖：纯 framework，安装包最小、启动最快
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.12.2'
+}

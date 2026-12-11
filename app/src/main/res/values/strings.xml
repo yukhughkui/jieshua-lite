@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">戒刷</string>
+    <string name="service_label">戒刷 · 拦截服务</string>
+    <string name="service_summary">拦住让你停不下来的那些 App</string>
+    <string name="service_desc">开启后，戒刷会在你打开被禁用的应用（含微信视频号）时立刻把你送回桌面。服务不上传任何数据，也不申请联网权限。</string>
+
+    <string name="status_on">拦截已生效</string>
+    <string name="status_off">拦截未开启</string>
+    <string name="status_on_desc">打开黑名单里的 App 会被立即退回桌面</string>
+    <string name="status_off_desc">需要开启无障碍服务才能真正拦截</string>
+    <string name="btn_enable">去开启</string>
+    <string name="btn_enabled">已开启</string>
+    <string name="btn_battery">加入电池白名单</string>
+    <string name="btn_help">保活说明</string>
+
+    <string name="finder_title">微信 · 视频号</string>
+    <string name="finder_desc">拦推荐流与全屏播放；自己的主页、作品、发布页放行</string>
+
+    <string name="nick_hint">自己视频号的作者昵称</string>
+    <string name="nick_save">保存</string>
+    <string name="nick_hint_new">填一次即可：之后你自己发的视频，全屏播放时会放行；保存后不能修改</string>
+    <string name="nick_hint_locked">已锁定：%1$s（不可修改）</string>
+    <string name="nick_empty">昵称不能为空</string>
+    <string name="nick_saved">已保存，你自己视频的全屏播放会放行</string>
+
+    <string name="last_block_none">最近拦截：暂无记录（点开黑名单 App 或视频号试一次）</string>
+    <string name="last_block_fmt">最近拦截 %1$s · %2$s\n%3$s</string>
+    <string name="last_block_hint">点一下可复制页面类名</string>
+    <string name="toast_copied">已复制，可直接发给我们</string>
+
+    <string name="search_hint">搜索应用</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_blocked">已禁止</string>
+    <string name="empty_blocked">还没有禁用任何应用\n点开下面的开关即可</string>
+    <string name="empty_search">没有匹配的应用</string>
+
+    <string name="count_fmt">今日已拦截 %1$d 次</string>
+    <string name="blocked_count_fmt">已禁止 %1$d 个应用</string>
+    <string name="toast_blocked">已拦截</string>
+    <string name="toast_finder">已拦截：微信视频号</string>
+
+    <string name="help_title">保活说明（鸿蒙 HarmonyOS）</string>
+    <string name="help_body">1. 开启拦截：设置 → 辅助功能 → 无障碍 → 已下载的服务 →「戒刷 · 拦截服务」→ 打开。\n\n2. 防后台被杀：设置 → 应用和服务 → 应用启动管理 → 找到「戒刷」→ 关掉「自动管理」，改为手动管理，把「允许自启动」「允许关联启动」「允许后台活动」三项都打开。\n\n3. 电池设置：设置 → 电池 → 更多电池设置，确认没有开启「休眠时断开网络」。点上面的「加入电池白名单」并在系统弹窗里选「允许」。\n\n4. 最近任务里把「戒刷」卡片下拉锁定（出现小锁图标），可进一步减少被清理的概率。\n\n说明：拦截完全依赖系统的无障碍服务，只要这个服务在运行就实时生效，不使用后台定时器，也不需要「使用情况访问」权限。</string>
+
+    <string name="need_service">请先开启无障碍服务</string>
+</resources>
