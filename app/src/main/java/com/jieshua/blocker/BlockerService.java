@@ -66,8 +66,14 @@ public class BlockerService extends AccessibilityService {
             "findermylist",      // 我的作品列表
             "finderpublish",     // 发布页
             "finderpost",        // 发表视频/图文入口
+            "finderalbum",       // 发表时选相册（FinderAlbumUI，用户实测被误拦）
+            "findergallery",     // 发表时选图/选视频
+            "finderpreview",     // 发表前的预览
+            "findercrop",        // 发表前的裁剪
+            "finderselect",      // 发表前的素材选择
             "findercapture",     // 拍摄
-            "finderedit",        // 编辑
+            "findercover",       // 发表前选封面
+            "finderedit",        // 编辑（含图文/视频编辑）
             "finderdraft",       // 草稿箱
             "findercreate",      // 创作中心
             "findersetting",     // 视频号设置

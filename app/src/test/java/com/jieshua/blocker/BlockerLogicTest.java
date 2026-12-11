@@ -56,6 +56,13 @@ public class BlockerLogicTest {
         assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.capture.FinderCaptureUI"));
         assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderDraftUI"));
         assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderConversationUI"));
+        // 发表流程：选相册 / 选图 / 预览 / 裁剪，都不能拦（用户实测 FinderAlbumUI 曾被误拦）
+        assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderAlbumUI"));
+        assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderPreviewUI"));
+        assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderCropUI"));
+        assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderCoverUI"));
+        assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderDraftUI"));
+        assertFalse(BlockerService.isFinderBlockablePage("com.tencent.mm.plugin.finder.ui.FinderSettingUI"));
     }
 
     /** 推荐流、全屏播放、单条详情、直播：必须继续拦 */
@@ -85,6 +92,18 @@ public class BlockerLogicTest {
                 "com.tencent.mm.plugin.finder.ui.FinderSelfFullScreenVideoUI"));
         assertTrue(BlockerService.isFinderBlockablePage(
                 "com.tencent.mm.plugin.finder.ui.FinderPostFeedDetailUI"));
+    }
+
+    /** 用户实测：发表视频时点"相册"被拦（v1.1）。这一页必须放行，但播放页照旧拦。 */
+    @Test
+    public void albumPageAllowedButPlayerStillBlocked() {
+        assertFalse(BlockerService.isFinderBlockablePage(
+                "com.tencent.mm.plugin.finder.ui.FinderAlbumUI"));
+        assertTrue(BlockerService.isFinderBlockablePage(
+                "com.tencent.mm.plugin.finder.video.FinderFullScreenVideoUI"));
+        // 即使类名同时带白名单片段和全屏关键字，也必须拦
+        assertTrue(BlockerService.isFinderBlockablePage(
+                "com.tencent.mm.plugin.finder.ui.FinderAlbumFullScreenVideoUI"));
     }
 
     /** 非视频号页面一律不参与判定 */
